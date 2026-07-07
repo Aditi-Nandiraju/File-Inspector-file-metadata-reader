@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>File Inspector — client-side metadata reader</title>
+<meta name="description" content="Drop an image or PDF to inspect its file, dimension, and EXIF metadata — entirely in your browser." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="grain"></div>
+
+  <header class="site-header">
+    <div class="wrap">
+      <p class="eyebrow">CLIENT-SIDE METADATA READER</p>
+      <h1>File Inspector</h1>
+      <p class="lede">Drop an image or PDF below to see what's inside it — size, dimensions, camera data, GPS coordinates. Every byte stays on your machine; nothing is uploaded anywhere.</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a file to inspect">
+      <input type="file" id="file-input" accept="image/*,application/pdf" multiple hidden />
+      <div class="dropzone-inner">
+        <svg class="dropzone-icon" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M24 6V30M24 6L15 15M24 6L33 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M8 30V37C8 39.2 9.8 41 12 41H36C38.2 41 40 39.2 40 37V30" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <p class="dropzone-title">Drag a file here, or click to browse</p>
+        <p class="dropzone-sub">Accepts JPEG, PNG, HEIC, WebP, and PDF</p>
+      </div>
+    </section>
+
+    <section id="tray" class="tray" aria-live="polite">
+      <div class="tray-empty" id="tray-empty">
+        <span class="tray-empty-tag">00 / 00</span>
+        <p>No specimens loaded yet. Files you inspect will be catalogued here.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built with the Browser File API + <a href="https://github.com/exif-js/exif-js" target="_blank" rel="noopener">EXIF.js</a>. Runs 100% client-side — view source anytime.</p>
+    </div>
+  </footer>
+
+  <template id="card-template">
+    <article class="card">
+      <div class="card-scan"></div>
+      <header class="card-head">
+        <span class="card-tag"></span>
+        <div class="card-name-wrap">
+          <p class="card-name"></p>
+          <p class="card-status">ANALYZING<span class="cursor">_</span></p>
+        </div>
+        <button class="card-remove" aria-label="Remove specimen" title="Remove">&times;</button>
+      </header>
+
+      <div class="card-body">
+        <div class="card-preview">
+          <img class="card-thumb" alt="" hidden />
+          <div class="card-thumb-pdf" hidden>
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 2H14L20 8V22H6V2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M14 2V8H20" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <span>PDF</span>
+          </div>
+        </div>
+
+        <div class="card-data">
+
+          <section class="data-block" data-block="file">
+            <h3><span class="dot dot-green"></span>File API</h3>
+            <dl class="data-rows" data-rows="file"></dl>
+          </section>
+
+          <section class="data-block" data-block="image" hidden>
+            <h3><span class="dot dot-green"></span>Dimensions</h3>
+            <dl class="data-rows" data-rows="image"></dl>
+          </section>
+
+          <section class="data-block" data-block="exif" hidden>
+            <h3><span class="dot dot-cyan"></span>EXIF</h3>
+            <dl class="data-rows" data-rows="exif"></dl>
+          </section>
+
+          <section class="data-block" data-block="note" hidden>
+            <p class="data-note"></p>
+          </section>
+
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <script src="lib/exif.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
