@@ -2,7 +2,7 @@
 
 A small client-side tool that reads and displays metadata from images and PDFs — file size, MIME type, dimensions, modification date, and (for images) EXIF camera data including GPS coordinates. Everything runs in the browser; no file is ever uploaded to a server.
 
-![Empty state](screenshots/01-empty-state.png)
+
 
 ## Features
 
@@ -17,15 +17,6 @@ A small client-side tool that reads and displays metadata from images and PDFs �
 
 _Add your deployment link here after publishing, e.g. via GitHub Pages, Netlify, or Vercel — see "Deploying" below._
 
-## Screenshots
-
-| Empty state | Multiple specimens loaded |
-|---|---|
-| ![Empty state](screenshots/01-empty-state.png) | ![Three specimens](screenshots/02-three-specimens.png) |
-
-| EXIF + GPS detail | No EXIF found | PDF (File API only) |
-|---|---|---|
-| ![EXIF detail](screenshots/03-exif-detail.png) | ![No EXIF](screenshots/04-no-exif-detail.png) | ![PDF detail](screenshots/05-pdf-detail.png) |
 
 ## Getting started
 
